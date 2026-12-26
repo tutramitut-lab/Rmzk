@@ -1,0 +1,62 @@
+<div class="bg-animation"></div>
+
+<!-- الشاشة 1: البداية -->
+<div id="start-screen" class="screen active">
+    <h1 class="glow-text">أساطير السحر</h1>
+    <p>هل أنت مستعد لتصبح أقوى ساحر في العالم؟</p>
+    <button class="btn-main" onclick="goToScreen('element-screen')">ابدأ المغامرة</button>
+</div>
+
+<!-- الشاشة 2: اختيار العنصر -->
+<div id="element-screen" class="screen">
+    <h2 style="text-align:center">اختر عنصرك السحري</h2>
+    <div class="cards-container">
+        <div class="card fire" onclick="setupGame('fire')">
+            <div class="card-icon">🔥</div>
+            <h3>سحر النار</h3>
+            <p>هجوم قوي جداً</p>
+        </div>
+        <div class="card water" onclick="setupGame('water')">
+            <div class="card-icon">💧</div>
+            <h3>سحر الماء</h3>
+            <p>دفاع وقدرة تحمل</p>
+        </div>
+        <div class="card wind" onclick="setupGame('wind')">
+            <div class="card-icon">🌪️</div>
+            <h3>سحر الرياح</h3>
+            <p>ضربات سريعة ومتكررة</p>
+        </div>
+    </div>
+</div>
+
+<!-- الشاشة 3: القتال -->
+<div id="battle-screen" class="screen">
+    <h2 id="battle-status">دورك الآن! استخدم سحرك</h2>
+    <div class="battle-area">
+        <div class="fighter" id="player-unit">
+            <div class="hp-bar-bg"><div id="player-hp" class="hp-bar-fill"></div></div>
+            <div class="character-img" id="player-sprite">🧙‍♂️</div>
+            <h3 id="player-name">الساحر</h3>
+        </div>
+
+        <div style="font-size: 3rem; font-weight: bold;">VS</div>
+
+        <div class="fighter" id="enemy-unit">
+            <div class="hp-bar-bg"><div id="enemy-hp" class="hp-bar-fill"></div></div>
+            <div class="character-img">👹</div>
+            <h3>الوحش المظلم</h3>
+        </div>
+    </div>
+
+    <div class="controls" id="player-controls">
+        <button class="spell-btn" style="background: #ff4d4d; color:white" onclick="attack('strong')">هجوم قوي</button>
+        <button class="spell-btn" style="background: #00d2ff; color:white" onclick="attack('fast')">هجوم سريع</button>
+        <button class="spell-btn" style="background: #a2ff00; color:black" onclick="attack('heal')">علاج سحري</button>
+    </div>
+</div>
+
+<!-- الشاشة 4: النهاية -->
+<div id="end-screen" class="screen">
+    <h1 id="end-message" class="glow-text"></h1>
+    <button class="btn-main" onclick="location.reload()">إعادة المحاولة</button>
+</div>

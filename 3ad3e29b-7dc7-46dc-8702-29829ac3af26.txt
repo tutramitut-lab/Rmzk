@@ -1,0 +1,87 @@
+let player = { hp: 100, maxHp: 100, attack: 10, element: '' };
+let enemy = { hp: 100, maxHp: 100, attack: 12 };
+
+function goToScreen(screenId) {
+    document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+    document.getElementById(screenId).classList.add('active');
+}
+
+function setupGame(element) {
+    player.element = element;
+    if(element === 'fire') { player.attack = 20; player.hp = 80; }
+    if(element === 'water') { player.attack = 10; player.hp = 150; player.maxHp = 150; }
+    if(element === 'wind') { player.attack = 15; player.hp = 100; }
+    
+    document.getElementById('player-sprite').innerText = 
+        element === 'fire' ? '🔥🧙‍♂️' : element === 'water' ? '💧🧙‍♂️' : '🌪️🧙‍♂️';
+    
+    goToScreen('battle-screen');
+    updateHP();
+}
+
+function attack(type) {
+    const playerUnit = document.getElementById('player-unit');
+    const enemyUnit = document.getElementById('enemy-unit');
+    const status = document.getElementById('battle-status');
+    
+    document.getElementById('player-controls').style.pointerEvents = 'none';
+
+    playerUnit.classList.add('attack-anim');
+    let damage = 0;
+    if(type === 'strong') damage = player.attack + Math.floor(Math.random() * 10);
+    if(type === 'fast') damage = player.attack * 0.7 + Math.floor(Math.random() * 5);
+    if(type === 'heal') {
+        player.hp = Math.min(player.maxHp, player.hp + 30);
+        updateHP();
+        playerUnit.classList.remove('attack-anim');
+        setTimeout(enemyTurn, 1000);
+        return;
+    }
+
+    setTimeout(() => {
+        enemy.hp -= damage;
+        updateHP();
+        enemyUnit.classList.add('shake');
+        setTimeout(() => enemyUnit.classList.remove('shake'), 300);
+        playerUnit.classList.remove('attack-anim');
+        
+        if(enemy.hp <= 0) {
+            endGame(true);
+        } else {
+            setTimeout(enemyTurn, 1000);
+        }
+    }, 400);
+}
+
+function enemyTurn() {
+    const status = document.getElementById('battle-status');
+    status.innerText = "دور الوحش المظلم...!";
+    
+    setTimeout(() => {
+        const playerUnit = document.getElementById('player-unit');
+        let damage = enemy.attack + Math.floor(Math.random() * 10);
+        player.hp -= damage;
+        updateHP();
+        
+        playerUnit.classList.add('shake');
+        setTimeout(() => playerUnit.classList.remove('shake'), 300);
+        
+        if(player.hp <= 0) {
+            endGame(false);
+        } else {
+            status.innerText = "دورك الآن! استخدم سحرك";
+            document.getElementById('player-controls').style.pointerEvents = 'auto';
+        }
+    }, 1000);
+}
+
+function updateHP() {
+    document.getElementById('player-hp').style.width = (player.hp / player.maxHp * 100) + "%";
+    document.getElementById('enemy-hp').style.width = (enemy.hp / enemy.maxHp * 100) + "%";
+}
+
+function endGame(win) {
+    goToScreen('end-screen');
+    document.getElementById('end-message').innerText = win ? "لقد انتصرت يا سيد السحر! 🎉" : "لقد هزمك الوحش... حاول مجدداً 💀";
+    document.getElementById('end-message').style.color = win ? "var(--glow-cyan)" : "var(--fire-red)";
+}
